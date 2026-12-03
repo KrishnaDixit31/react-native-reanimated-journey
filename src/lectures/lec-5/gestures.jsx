@@ -25,11 +25,18 @@ const Gestures = () => {
   };
 
   const pan = Gesture.Pan()
+    .onBegin(() => {
+      console.log("1. Touch detected");
+    })
+    .onStart(() => {
+      console.log("2. Pan activated");
+    })
     .onChange((event) => {
       offsetX.value += event.changeX;
       offsetY.value += event.changeY;
     })
-    .onFinalize((event) => {
+    .onEnd((event) => {
+      console.log("3. Gesture successfully ended");
       offsetX.value = withDecay({
         velocityX: event.velocityX,
         rubberBandEffect: true,
@@ -46,6 +53,9 @@ const Gestures = () => {
           height.value / 2 - SIZE / 2 - BOUNDARY_OFFSET,
         ],
       });
+    })
+    .onFinalize(() => {
+      console.log("4. Gesture finalized");
     });
 
   const animatedStyle = useAnimatedStyle(() => ({
