@@ -7,29 +7,42 @@ import {
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  withSpring,
   withTiming,
 } from "react-native-reanimated";
 
 const Gestures = () => {
   const pressed = useSharedValue(false);
+  const offsetX = useSharedValue(0);
+  const offsetY = useSharedValue(0);
 
-  const tap = Gesture.Tap()
+  const pan = Gesture.Pan()
     .onBegin(() => {
       pressed.value = true;
     })
+    .onChange((event) => {
+      offsetX.value = event.translationX;
+      offsetY.value = event.translationY;
+    })
     .onFinalize(() => {
+      offsetX.value = withSpring(0);
+      offsetY.value = withSpring(0);
       pressed.value = false;
     });
 
   const animatedStyle = useAnimatedStyle(() => ({
     backgroundColor: pressed.value ? "#FFE04B" : "#B58DF1",
-    transform: [{ scale: withTiming(pressed.value ? 1.2 : 1) }],
+    transform: [
+      { translateX: offsetX.value },
+      { translateY: offsetY.value },
+      { scale: withTiming(pressed.value ? 1.2 : 1) },
+    ],
   }));
 
   return (
     <GestureHandlerRootView style={styles.container}>
       <Text>Handling Gestures</Text>
-      <GestureDetector gesture={tap}>
+      <GestureDetector gesture={pan}>
         <Animated.View style={[styles.circle, animatedStyle]} />
       </GestureDetector>
     </GestureHandlerRootView>
