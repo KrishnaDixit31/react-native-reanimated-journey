@@ -1,4 +1,4 @@
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import {
   Gesture,
   GestureDetector,
@@ -7,44 +7,59 @@ import {
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
-  withSpring,
-  withTiming,
+  withDecay,
 } from "react-native-reanimated";
 
+const SIZE = 120;
+const BOUNDARY_OFFSET = 50;
+
 const Gestures = () => {
-  const pressed = useSharedValue(false);
   const offsetX = useSharedValue(0);
   const offsetY = useSharedValue(0);
+  const width = useSharedValue(0);
+  const height = useSharedValue(0);
+
+  const onLayout = (event) => {
+    width.value = event.nativeEvent.layout.width;
+    height.value = event.nativeEvent.layout.height;
+  };
 
   const pan = Gesture.Pan()
-    .onBegin(() => {
-      pressed.value = true;
-    })
     .onChange((event) => {
-      offsetX.value = event.translationX;
-      offsetY.value = event.translationY;
+      offsetX.value += event.changeX;
+      offsetY.value += event.changeY;
     })
-    .onFinalize(() => {
-      offsetX.value = withSpring(0);
-      offsetY.value = withSpring(0);
-      pressed.value = false;
+    .onFinalize((event) => {
+      offsetX.value = withDecay({
+        velocityX: event.velocityX,
+        rubberBandEffect: true,
+        clamp: [
+          -(width.value / 2) + SIZE / 2 + BOUNDARY_OFFSET,
+          width.value / 2 - SIZE / 2 - BOUNDARY_OFFSET,
+        ],
+      });
+      offsetY.value = withDecay({
+        velocityY: event.velocityY,
+        rubberBandEffect: true,
+        clamp: [
+          -(height.value / 2) + SIZE / 2 + BOUNDARY_OFFSET,
+          height.value / 2 - SIZE / 2 - BOUNDARY_OFFSET,
+        ],
+      });
     });
 
   const animatedStyle = useAnimatedStyle(() => ({
-    backgroundColor: pressed.value ? "#FFE04B" : "#B58DF1",
-    transform: [
-      { translateX: offsetX.value },
-      { translateY: offsetY.value },
-      { scale: withTiming(pressed.value ? 1.2 : 1) },
-    ],
+    transform: [{ translateX: offsetX.value }, { translateY: offsetY.value }],
   }));
 
   return (
     <GestureHandlerRootView style={styles.container}>
       <Text>Handling Gestures</Text>
-      <GestureDetector gesture={pan}>
-        <Animated.View style={[styles.circle, animatedStyle]} />
-      </GestureDetector>
+      <View onLayout={onLayout} style={styles.wrapper}>
+        <GestureDetector gesture={pan}>
+          <Animated.View style={[styles.circle, animatedStyle]} />
+        </GestureDetector>
+      </View>
     </GestureHandlerRootView>
   );
 };
@@ -58,11 +73,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 32,
   },
+  wrapper: {
+    flex: 1,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "black",
+  },
   circle: {
-    width: 100,
-    height: 100,
+    width: SIZE,
+    height: SIZE,
     backgroundColor: "violet",
-    borderRadius: 50,
+    borderRadius: SIZE / 2,
   },
   btnConatiner: {
     marginTop: 200,
