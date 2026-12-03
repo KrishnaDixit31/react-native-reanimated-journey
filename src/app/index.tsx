@@ -3,7 +3,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import AnimatedStyle from "../lectures/lec-2/animatedStyle";
 // import AnimatedProps from "../lectures/lec-2/animatedProps";
 // import WithTiming from "../lectures/lec-3/withTiming";
-import WithSpring from "../lectures/lec-3/withSpring";
+// import WithSpring from "../lectures/lec-3/withSpring";
+import Modifiers from "../lectures/lec-4/animation-modifiers";
 
 export default function Index() {
   return (
@@ -14,7 +15,9 @@ export default function Index() {
       {/* <AnimatedProps /> */}
 
       {/* <WithTiming /> */}
-      <WithSpring />
+      {/* <WithSpring /> */}
+
+      <Modifiers />
     </SafeAreaView>
   );
 }
