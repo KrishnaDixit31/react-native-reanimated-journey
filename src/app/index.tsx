@@ -8,7 +8,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import Gestures from "../lectures/lec-5/gestures";
 // import TransitionProperty from "../lectures/lec-7/transitionProperty";
 // import TransitionDuration from "../lectures/lec-8/transitionDuration";
-import TransitionDelay from "../lectures/lec-9/transitionDelay";
+// import TransitionDelay from "../lectures/lec-9/transitionDelay";
+import TransitionTimingFunction from "../lectures/lec-10/transitionTimingFunction";
 
 export default function Index() {
   return (
@@ -29,7 +30,9 @@ export default function Index() {
 
       {/* <TransitionDuration /> */}
 
-      <TransitionDelay />
+      {/* <TransitionDelay /> */}
+
+      <TransitionTimingFunction />
     </SafeAreaView>
   );
 }
