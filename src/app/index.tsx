@@ -12,7 +12,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import TransitionTimingFunction from "../lectures/lec-10/transitionTimingFunction";
 // import TransitionBehavior from "../lectures/lec-11/transitionBehavior";
 // import PseudoSelectors from "../lectures/lec-12/PseudoSelectors";
-import TransitionCallbacks from "../lectures/lec-13/TransitionCallbacks";
+// import TransitionCallbacks from "../lectures/lec-13/TransitionCallbacks";
+import Animation from "../lectures/lec-14/animation";
 
 export default function Index() {
   return (
@@ -41,7 +42,9 @@ export default function Index() {
 
       {/* <PseudoSelectors /> */}
 
-      <TransitionCallbacks />
+      {/* <TransitionCallbacks /> */}
+
+      <Animation />
     </SafeAreaView>
   );
 }
