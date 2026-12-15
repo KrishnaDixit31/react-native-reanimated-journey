@@ -14,7 +14,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import PseudoSelectors from "../lectures/lec-12/PseudoSelectors";
 // import TransitionCallbacks from "../lectures/lec-13/TransitionCallbacks";
 // import Animation from "../lectures/lec-14/animation";
-import AnimationPlayState from "../lectures/lec-15/animationPlayState";
+// import AnimationPlayState from "../lectures/lec-15/animationPlayState";
+import EnterExitAnim from "../lectures/lec-17/EnterExitAnim";
 
 export default function Index() {
   return (
@@ -47,7 +48,9 @@ export default function Index() {
 
       {/* <Animation /> */}
 
-      <AnimationPlayState />
+      {/* <AnimationPlayState /> */}
+
+      <EnterExitAnim />
     </SafeAreaView>
   );
 }
