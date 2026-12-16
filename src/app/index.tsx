@@ -15,7 +15,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import TransitionCallbacks from "../lectures/lec-13/TransitionCallbacks";
 // import Animation from "../lectures/lec-14/animation";
 // import AnimationPlayState from "../lectures/lec-15/animationPlayState";
-import EnterExitAnim from "../lectures/lec-17/EnterExitAnim";
+// import EnterExitAnim from "../lectures/lec-17/EnterExitAnim";
+import KeyFrameAnim from "../lectures/lec-18/keyFrameAnim";
 
 export default function Index() {
   return (
@@ -50,7 +51,9 @@ export default function Index() {
 
       {/* <AnimationPlayState /> */}
 
-      <EnterExitAnim />
+      {/* <EnterExitAnim /> */}
+
+      <KeyFrameAnim />
     </SafeAreaView>
   );
 }
