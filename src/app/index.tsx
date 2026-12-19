@@ -18,7 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 // import EnterExitAnim from "../lectures/lec-17/EnterExitAnim";
 // import KeyFrameAnim from "../lectures/lec-18/keyFrameAnim";
 // import Interpolate from "../lectures/lec-19/interpolate";
-import UseAnimatedReaction from "../lectures/lec-20/useAnimatedReaction";
+// import UseAnimatedReaction from "../lectures/lec-20/useAnimatedReaction";
+import UseFrameCallback from "../lectures/lec-21/useFrameCallback";
 
 export default function Index() {
   return (
@@ -59,7 +60,9 @@ export default function Index() {
 
       {/* <Interpolate /> */}
 
-      <UseAnimatedReaction />
+      {/* <UseAnimatedReaction /> */}
+
+      <UseFrameCallback />
     </SafeAreaView>
   );
 }
